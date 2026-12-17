@@ -11,7 +11,7 @@ import { buildCustomerShare } from '../../domain/messages';
 import type { SellerRequestView } from '../../domain/privacy';
 import { isFinal } from '../../domain/status';
 import { expectedPickupWindow, formatTime, formatWindow, nextSlotAfter } from '../../domain/time';
-import { useAction, useApiData, useNow } from '../../hooks/useApi';
+import { useAction, useApiData, useFocusWhenLost, useNow } from '../../hooks/useApi';
 import { t } from '../../i18n';
 
 function stubFor(view: SellerRequestView): SlipStub {
@@ -23,12 +23,16 @@ function StatusPanel({ view, now }: { view: SellerRequestView; now: number }) {
   const { run, pending, error } = useAction();
   const [confirmDecline, setConfirmDecline] = useState(false);
   const s = view.status;
+  const heading = useRef<HTMLHeadingElement>(null);
+  useFocusWhenLost(heading, `${s}-${view.rating ? 'rated' : ''}`);
 
   return (
     <section className="card stack" aria-labelledby="status-heading">
       <div>
         <p className="slip-label">{t.seller.whatNext}</p>
-        <h2 id="status-heading">{t.sellerStatus[s]}</h2>
+        <h2 id="status-heading" ref={heading} tabIndex={-1}>
+          {t.sellerStatus[s]}
+        </h2>
         <p>{t.sellerNext[s]}</p>
       </div>
 
@@ -179,8 +183,8 @@ export function OrderPage() {
   const nameOf = (rid: string) => (view.rider && view.rider.id === rid ? firstName(view.rider.name) : t.seller.aRider);
 
   return (
-    <div className="stack">
-      {justSent ? (
+    <div className="stack" key={view.id}>
+      {justSent && (view.status === 'waiting' || view.status === 'needs_price') ? (
         <Notice tone="success" title={t.seller.sentTitle} role="status">
           <p>{t.seller.sentBody(view.id)}</p>
         </Notice>

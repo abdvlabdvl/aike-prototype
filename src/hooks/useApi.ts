@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { ApiError, NetworkError, api } from '../data/api';
 import { t } from '../i18n';
 
@@ -18,6 +18,15 @@ export function useApiData<T>(loader: () => Promise<T>, deps: readonly unknown[]
 
   useEffect(() => api.subscribe(() => setVersion((v) => v + 1)), []);
 
+  // New page (for example another request ID): drop the old data at once, so
+  // the previous record is never shown under the new address.
+  const depsKey = JSON.stringify(deps);
+  const lastDeps = useRef(depsKey);
+  if (lastDeps.current !== depsKey) {
+    lastDeps.current = depsKey;
+    setData(undefined);
+  }
+
   useEffect(() => {
     const id = ++latest.current;
     setLoading(true);
@@ -34,7 +43,6 @@ export function useApiData<T>(loader: () => Promise<T>, deps: readonly unknown[]
       .finally(() => {
         if (id === latest.current) setLoading(false);
       });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [version, ...deps]);
 
   const reload = useCallback(() => setVersion((v) => v + 1), []);
@@ -85,4 +93,22 @@ export function useAction() {
     }
   }, []);
   return { run, pending, error, setError };
+}
+
+/**
+ * When an action replaces the content that had focus (for example a button
+ * that disappears after it is pressed), move focus to a heading instead of
+ * leaving it on the page body. Does nothing if focus is still somewhere useful,
+ * so changes made in another tab never steal focus.
+ */
+export function useFocusWhenLost<T extends HTMLElement>(ref: RefObject<T | null>, key: unknown) {
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    const active = document.activeElement;
+    if (!active || active === document.body) ref.current?.focus();
+  }, [key, ref]);
 }

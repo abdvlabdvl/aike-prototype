@@ -37,9 +37,9 @@ export function TopBar() {
       >
         {t.app.skipToContent}
       </a>
-      <p className="proto-notice">
+      <aside className="proto-notice" aria-label={t.app.prototypeLabel}>
         <strong>{t.app.prototypeNoticeLead}</strong> {t.app.prototypeNotice}
-      </p>
+      </aside>
       <nav className="viewbar" aria-label={t.app.viewSwitch}>
         <div className="viewbar-inner">
           <ul className="view-switch">

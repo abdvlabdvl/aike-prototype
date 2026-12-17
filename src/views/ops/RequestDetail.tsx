@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { PRICES } from '../../config/pilot';
 import { IncidentForm, IncidentList, OpsMessages, Timeline, firstName } from '../../components/DeliveryParts';
@@ -16,7 +16,7 @@ import { isValidOperatorPrice } from '../../domain/price';
 import { isFinal } from '../../domain/status';
 import { MINUTE, formatTime, formatWindow, minutesBetween } from '../../domain/time';
 import type { Rider } from '../../domain/types';
-import { useAction, useApiData, useNow } from '../../hooks/useApi';
+import { useAction, useApiData, useFocusWhenLost, useNow } from '../../hooks/useApi';
 import { lgaLabel, t } from '../../i18n';
 
 function ErrorLine({ error }: { error: string | null }) {
@@ -410,9 +410,14 @@ function NoRider({ view }: { view: OpsRequestView }) {
 
 function ActionPanel({ view, now }: { view: OpsRequestView; now: number }) {
   const s = view.request.status;
+  const heading = useRef<HTMLHeadingElement>(null);
+  useFocusWhenLost(heading, `${s}-${view.request.codeLocked}-${view.request.history.length}`);
   return (
     <section className="card stack" aria-labelledby="action-title">
-      <h2 id="action-title">{t.ops.actionsTitle}</h2>
+      <h2 id="action-title" ref={heading} tabIndex={-1}>
+        {t.ops.actionsTitle}
+        <span className="sr-only">: {t.opsStatus[s]}</span>
+      </h2>
       {s === 'needs_price' ? <ConfirmPrice id={view.request.id} /> : null}
       {s === 'price_sent' ? <p className="flush">{t.ops.waitingSeller}</p> : null}
       {s === 'waiting' ? <Matching view={view} /> : null}

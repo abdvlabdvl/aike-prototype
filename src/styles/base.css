@@ -325,3 +325,32 @@ legend {
     scroll-behavior: auto !important;
   }
 }
+
+.intro-line {
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+.place-title {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 1.125rem;
+  margin-bottom: 0;
+}
+.place-title .icon {
+  color: var(--indigo);
+}
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s5);
+}
+.link-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 600;
+}

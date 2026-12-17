@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { Icon } from '../../components/Icon';
 import { Notice } from '../../components/Notice';
@@ -10,7 +10,7 @@ import { buildOfferSms } from '../../domain/messages';
 import { formatPhone } from '../../domain/phone';
 import type { RiderJobView, RiderOfferView } from '../../domain/privacy';
 import { MINUTE, formatDate, formatTime, formatWindow } from '../../domain/time';
-import { useAction, useApiData, useNow } from '../../hooks/useApi';
+import { useAction, useApiData, useFocusWhenLost, useNow } from '../../hooks/useApi';
 import { itemLabel, lgaLabel, t } from '../../i18n';
 
 /* Everything on this page comes from api.rider.getJobs, which only returns the
@@ -217,6 +217,9 @@ export function RiderJobs() {
   const now = useNow();
   const { data, loading } = useApiData(() => api.rider.getJobs(riderId), [riderId]);
   const [delivered, setDelivered] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const jobKey = data ? `${data.offers.map((o) => o.requestId).join()}|${data.active.map((a) => `${a.requestId}:${a.status}:${a.codeLocked}`).join()}|${delivered}` : '';
+  useFocusWhenLost(heading, jobKey);
 
   if (!data) {
     return (
@@ -237,7 +240,9 @@ export function RiderJobs() {
             {data.rider.initials}
           </span>
           <div>
-            <h1 className="flush">{data.rider.name}</h1>
+            <h1 className="flush" ref={heading} tabIndex={-1}>
+              {data.rider.name}
+            </h1>
             <span className="muted">{t.vehicle[data.rider.vehicle]}</span>
           </div>
         </div>

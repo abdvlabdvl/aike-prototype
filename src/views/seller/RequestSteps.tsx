@@ -325,7 +325,7 @@ export function ItemStep() {
         />
       </div>
 
-      <button type="submit" className="btn btn-primary btn-block" aria-disabled={prohibited || undefined}>
+      <button type="submit" className="btn btn-primary btn-block">
         {t.seller.nextReview}
         <Icon name="chevronRight" />
       </button>
@@ -437,9 +437,8 @@ export function ReviewStep() {
         customerPhone={draft.customerPhone}
         stub={{ kind: 'later' }}
       />
-      <p className="row">
+      <p className="link-row">
         <Link to="/">{t.seller.edit} {t.seller.steps.route.toLowerCase()}</Link>
-        <span aria-hidden="true">·</span>
         <Link to="/request/item">{t.seller.edit} {t.seller.steps.item.toLowerCase()}</Link>
       </p>
 

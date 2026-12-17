@@ -11,6 +11,7 @@ export const en = {
   app: {
     name: 'Aike',
     title: 'Aike prototype',
+    prototypeLabel: 'Prototype notice',
     prototypeNoticeLead: 'Prototype.',
     prototypeNotice: 'Riders, prices and deliveries are samples. No real delivery will be made.',
     skipToContent: 'Skip to main content',
