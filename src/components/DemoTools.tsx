@@ -45,7 +45,7 @@ export function DemoTools() {
         </div>
 
         <div className="demo-group">
-          <h2>{t.demo.connection}</h2>
+          <h2>{t.demo.connectionAndRiders}</h2>
           <button
             type="button"
             className="btn btn-secondary"
@@ -88,7 +88,7 @@ export function DemoTools() {
         </fieldset>
 
         <div className="demo-group">
-          <h2>{t.demo.reset}</h2>
+          <h2>{t.demo.shareAndReset}</h2>
           <button type="button" className="btn btn-secondary" onClick={() => void copyLink()}>
             {t.demo.copyLink}
           </button>
