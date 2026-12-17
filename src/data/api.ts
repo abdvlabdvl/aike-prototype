@@ -122,6 +122,7 @@ export interface OpsRequestView {
   overdue: boolean;
   incidents: Incident[];
   nextSlot: number | null;
+  riderNames: Record<string, string>;
 }
 
 export interface QueueView {
@@ -588,6 +589,7 @@ export function createApi(options: ApiOptions = {}) {
           overdue: isUpdateOverdue(request, now),
           incidents: s.incidents.filter((i) => i.requestId === id),
           nextSlot: nextSlotAfter(request.neededBy, now),
+          riderNames: Object.fromEntries(s.riders.map((r) => [r.id, r.name])),
         };
       }),
 

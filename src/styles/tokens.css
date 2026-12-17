@@ -1,10 +1,49 @@
+/* Colour from Kano's indigo dye pits and the groundnut trade. */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/fira-sans-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/fira-sans-600.woff2') format('woff2');
+}
+
 :root {
   --ground: #f4f5f8;
   --surface: #ffffff;
   --ink: #171b33;
   --muted: #565c78;
   --indigo: #26337a;
-  --groundnut: #e8b04a;
+  --indigo-strong: #1b255c;
+  --indigo-tint: #e9ebf5;
+  --groundnut: #e8b04a; /* only for "needs attention", always with ink text */
+  --groundnut-tint: #fbf0da;
   --red: #b3261e;
+  --red-tint: #fbeae9;
   --green: #1b6e45;
+  --green-tint: #e5f2eb;
+
+  --line: #d9dce6; /* decorative lines only */
+  --control: #7a7f99; /* field borders: 3.6:1 or more on ground and surface */
+
+  --font: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --tap: 48px;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+
+  --shadow-paper: 0 1px 0 rgba(23, 27, 51, 0.06), 0 8px 20px -12px rgba(23, 27, 51, 0.25);
+  --page: 640px;
 }

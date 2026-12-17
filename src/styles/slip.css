@@ -1,0 +1,237 @@
+/*
+ * The delivery slip: a paper waybill. Route line from pickup to drop-off,
+ * the price in large figures, and a tear-off stub holding the customer code.
+ */
+.slip {
+  --notch: 11px;
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.slip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: var(--s3) var(--s4) var(--s2);
+  border-bottom: 1px solid var(--line);
+  /* A quiet row of dye pits along the top edge. */
+  background:
+    radial-gradient(circle at 6px 4px, var(--indigo-tint) 2.5px, transparent 3px) 0 0 / 14px 8px repeat-x,
+    var(--surface);
+  padding-top: calc(var(--s3) + 4px);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.slip-kicker {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.slip-id {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.slip-body {
+  padding: var(--s4);
+  display: grid;
+  gap: var(--s4);
+}
+
+/* Route line */
+.slip-route {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s3);
+}
+.slip-stop {
+  position: relative;
+  padding-left: 30px;
+}
+.slip-stop::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--indigo);
+  border: 3px solid var(--indigo);
+}
+.slip-stop + .slip-stop::before {
+  background: var(--surface);
+}
+.slip-stop:first-child::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 22px;
+  bottom: calc(-1 * var(--s3) - 4px);
+  border-left: 2px dashed var(--indigo);
+}
+.slip-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.slip-place {
+  display: block;
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+.slip-line {
+  display: block;
+}
+
+.slip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3) var(--s4);
+  margin: 0;
+}
+.slip-grid > div {
+  min-width: 0;
+}
+.slip-grid dt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.slip-grid dd {
+  margin: 0;
+}
+.slip-grid .wide {
+  grid-column: 1 / -1;
+}
+
+.slip-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+.slip-price .slip-label {
+  width: 100%;
+}
+.slip-price .price {
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.slip-price .price-tbc {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.slip-price .price-note {
+  color: var(--muted);
+}
+
+/* Blanked-out private lines in the rider view, until the rider accepts. */
+.redacted {
+  display: inline-block;
+  vertical-align: middle;
+  width: min(14em, 100%);
+  height: 1.05em;
+  border-radius: 3px;
+  background: repeating-linear-gradient(-45deg, var(--ink) 0 6px, #2c3150 6px 9px);
+}
+.redacted.short {
+  width: 8em;
+}
+.redacted-caption {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Tear-off stub */
+.slip-stub {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+  padding: var(--s4);
+  border-top: 2px dashed var(--control);
+  background: #fbfbfd;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.slip-stub::before,
+.slip-stub::after {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--notch) - 1px);
+  width: calc(var(--notch) * 2);
+  height: calc(var(--notch) * 2);
+  border-radius: 50%;
+  background: var(--slip-bg, var(--ground));
+  border: 1px solid var(--line);
+}
+.slip-stub::before {
+  left: calc(-1 * var(--notch) - 1px);
+  clip-path: inset(0 0 0 50%);
+}
+.slip-stub::after {
+  right: calc(-1 * var(--notch) - 1px);
+  clip-path: inset(0 50% 0 0);
+}
+.slip-stub .slip-label {
+  margin-bottom: 2px;
+}
+.slip-stub-note {
+  color: var(--muted);
+  margin: 0;
+  max-width: 22em;
+}
+.code-digits {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.code-digits span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4em;
+  height: 1.6em;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.code-digits.blank span {
+  border-style: dashed;
+  border-color: var(--control);
+  color: transparent;
+}
+
+.slip-compact .slip-body {
+  gap: var(--s3);
+}
+.slip-compact .slip-price .price {
+  font-size: 1.75rem;
+}
