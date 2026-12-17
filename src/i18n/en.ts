@@ -243,6 +243,7 @@ export const en = {
     codeLocked: 'Code entry is locked after 3 wrong tries. An operator will call to sort it out.',
     shareTitle: 'Tell your customer',
     shareButton: 'Share code and status on WhatsApp',
+    shareStatusButton: 'Share status on WhatsApp',
     shareNote: 'Opens WhatsApp with the message ready. You choose who to send it to.',
     messagesTitle: 'Message history',
     messagesEmpty: 'No messages yet.',

@@ -64,6 +64,8 @@ export function DemoTools() {
           >
             {settings?.allRidersBusy ? t.demo.unbusy : t.demo.busy}
           </button>
+          {settings?.offline ? <p className="flush demo-state">{t.demo.offlineNow}</p> : null}
+          {settings?.allRidersBusy ? <p className="flush demo-state">{t.demo.busyNow}</p> : null}
         </div>
 
         <fieldset className="demo-group">

@@ -215,7 +215,7 @@ export function OrderPage() {
         <section className="card stack-sm" aria-labelledby="share-title">
           <h2 id="share-title">{t.seller.shareTitle}</h2>
           <pre className="msg-text">{buildCustomerShare(view)}</pre>
-          <WhatsAppLink text={buildCustomerShare(view)} label={t.seller.shareButton} />
+          <WhatsAppLink text={buildCustomerShare(view)} label={view.customerCode ? t.seller.shareButton : t.seller.shareStatusButton} />
           <p className="muted small">{t.seller.shareNote}</p>
         </section>
       ) : null}
