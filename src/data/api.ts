@@ -130,6 +130,7 @@ export interface QueueView {
   intake: AppState['intake'];
   pausingIncident: Incident | null;
   riders: Rider[];
+  openIncidents: Incident[];
 }
 
 export interface RiderJobsView {
@@ -568,6 +569,7 @@ export function createApi(options: ApiOptions = {}) {
           intake: s.intake,
           pausingIncident: s.incidents.find((i) => i.id === s.intake.incidentId) ?? null,
           riders: s.riders,
+          openIncidents: s.incidents.filter((i) => i.status === 'open'),
         }),
       ),
 

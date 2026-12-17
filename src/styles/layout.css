@@ -249,3 +249,18 @@
   gap: var(--s4);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
 }
+
+.subnav-narrow {
+  max-width: 420px;
+}
+@media (min-width: 960px) {
+  .only-narrow {
+    display: none;
+  }
+}
+.empty-detail {
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

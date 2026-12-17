@@ -301,6 +301,7 @@ export const en = {
     nav: { queue: 'Queue', riders: 'Riders' },
     queueTitle: 'Operator queue',
     queueIntro: 'Most urgent first.',
+    actionCount: (n: number) => (n === 0 ? 'Nothing needs action.' : `${n} ${plural(n, 'request needs', 'requests need')} action.`),
     groups: {
       price: 'Prices to confirm',
       rider: 'Waiting for a rider',
@@ -334,6 +335,7 @@ export const en = {
     backToQueue: 'Back to queue',
     selectRequest: 'Choose a request from the queue.',
     seller: 'Seller',
+    sellerWhatsapp: 'WhatsApp',
     customer: 'Customer',
     created: (time: string) => `Sent at ${time}`,
     neededBy: (time: string) => `Needed by ${time}`,
@@ -351,6 +353,7 @@ export const en = {
     hiddenNote: (n: number) => `${n} ${plural(n, 'rider is', 'riders are')} hidden from matching because a check is missing or expired.`,
     seeRiders: 'See all riders',
     basedIn: (lga: string) => `Based in ${lga}`,
+    allChecksValid: 'All 4 checks present and in date',
     noSmartphone: 'No smartphone: call or SMS',
     hasSmartphone: 'Has the rider app',
     routeCheck: (name: string) => `I have checked ${name} can work on this route`,
