@@ -7,7 +7,7 @@ import { formatPhone } from '../domain/phone';
 import type { RiderPublicProfile } from '../domain/privacy';
 import { DAY, formatDate, formatTime } from '../domain/time';
 import type { HistoryEntry, IncidentType, Incident } from '../domain/types';
-import { errorMessage, useAction } from '../hooks/useApi';
+import { errorMessage, useAction, useFocusWhenLost } from '../hooks/useApi';
 import { t } from '../i18n';
 import { newKey } from '../views/seller/draft';
 import { ErrorSummary, RadioGroup } from './Fields';
@@ -428,12 +428,16 @@ export function RatingForm({ requestId, rating }: { requestId: string; rating: {
   const [tried, setTried] = useState(false);
   const { run, pending, error } = useAction();
   const id = `rating-${requestId}`;
+  const resultRef = useRef<HTMLDivElement>(null);
+  useFocusWhenLost(resultRef, rating ? rating.value : null);
 
   if (rating) {
     return (
-      <Notice tone={rating.value === 'none' ? 'info' : 'success'} role="status">
-        <p>{rating.value === 'none' ? t.rating.skipped : t.rating.saved(rating.value)}</p>
-      </Notice>
+      <div ref={resultRef} tabIndex={-1}>
+        <Notice tone={rating.value === 'none' ? 'info' : 'success'} role="status">
+          <p>{rating.value === 'none' ? t.rating.skipped : t.rating.saved(rating.value)}</p>
+        </Notice>
+      </div>
     );
   }
 
@@ -474,8 +478,9 @@ export function RatingForm({ requestId, rating }: { requestId: string; rating: {
                 checked={value === String(n)}
                 onChange={() => setValue(String(n))}
               />
-              <span className="rating-num">{n}</span>
-              <span className="rating-word">{t.rating.options[n - 1]}</span>
+              <span>
+                <span className="rating-num">{n}</span> {t.rating.options[n - 1]}
+              </span>
             </label>
           ))}
         </div>

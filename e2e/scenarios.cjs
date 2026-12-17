@@ -561,6 +561,13 @@ async function scenario(id, title, fn) {
     await see(seller, 'You skipped the rating.');
     await see(seller, 'Rating skipped');
     await shot(seller, 'S16-2-skipped');
+    // The operator sees both results; the rider view never shows a rating.
+    await see(ops, 'Skipped');
+    await go(ops, 'ops/request/AK-1038');
+    await see(ops, '4 out of 5');
+    const rider = await newPage(ctx, 'rider/r-ibrahim');
+    await see(rider, 'AK-1038');
+    assert(!/out of 5|rating/i.test(await rider.locator('main').innerText()), 'rider view shows a rating');
   });
 
   // Operator view at desktop width, and a refresh on #/ops.

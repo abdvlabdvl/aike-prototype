@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
-import { IncidentForm, IncidentList, RiderProfileCard, SellerMessages, Timeline, WhatsAppLink, firstName } from '../../components/DeliveryParts';
+import { IncidentForm, IncidentList, RatingForm, RiderProfileCard, SellerMessages, Timeline, WhatsAppLink, firstName } from '../../components/DeliveryParts';
 import { Icon } from '../../components/Icon';
 import { Notice } from '../../components/Notice';
 import { Slip, type SlipStub } from '../../components/Slip';
@@ -214,6 +214,12 @@ export function OrderPage() {
       {view.customerCode ? <p className="muted">{t.seller.codeHint}</p> : null}
 
       {view.rider ? <RiderProfileCard rider={view.rider} title={t.seller.riderTitle} /> : null}
+
+      {view.status === 'delivered' ? (
+        <section className="card" aria-label={t.rating.title}>
+          <RatingForm requestId={view.id} rating={view.rating} />
+        </section>
+      ) : null}
 
       {!isFinal(view.status) ? (
         <section className="card stack-sm" aria-labelledby="share-title">

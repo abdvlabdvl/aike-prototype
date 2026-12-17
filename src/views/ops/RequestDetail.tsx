@@ -524,6 +524,12 @@ export function RequestDetail({ id }: { id: string }) {
               <dd>{r.seller.businessName}</dd>
               <dt>{t.ops.sellerWhatsapp}</dt>
               <dd className="figures">{formatPhone(r.seller.whatsapp)}</dd>
+              {r.status === 'delivered' ? (
+                <>
+                  <dt>{t.ops.rating}</dt>
+                  <dd>{t.ops.ratingValue(r.rating ? r.rating.value : null)}</dd>
+                </>
+              ) : null}
             </dl>
           </section>
           <IncidentsSection view={view} />

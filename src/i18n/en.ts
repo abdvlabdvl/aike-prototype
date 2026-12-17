@@ -342,6 +342,9 @@ export const en = {
     created: (time: string) => `Sent at ${time}`,
     neededBy: (time: string) => `Needed by ${time}`,
     consent: (time: string) => `Seller consent at ${time}`,
+    rating: 'Seller rating',
+    ratingValue: (value: number | 'none' | null) =>
+      value === null ? 'Not rated yet' : value === 'none' ? 'Skipped' : `${value} out of 5`,
     // Actions
     actionsTitle: 'Next step',
     confirmPriceLabel: 'Price in naira',
